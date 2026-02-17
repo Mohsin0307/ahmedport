@@ -1,0 +1,253 @@
+/* Navbar Container */
+.navbar {
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .navbar-scrolled {
+    background-color: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid rgba(232, 126, 4, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* Logo Styles */
+  .navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .logo-shape {
+    background-color: #e87e04;
+    transition: all 0.3s ease;
+  }
+
+  .logo-shape-1 {
+    width: 28px;
+    height: 28px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .logo-shape-2 {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-left: -4px;
+  }
+
+  .logo-shape-3 {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-left: -4px;
+    background-color: rgba(232, 126, 4, 0.4);
+  }
+
+  .navbar-logo:hover .logo-shape {
+    transform: scale(1.1);
+  }
+
+  /* Navigation Links */
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .nav-links a:hover {
+    color: #e87e04;
+    border-bottom-color: #e87e04;
+  }
+
+  /* CTA Button */
+  .cta-button {
+    background: linear-gradient(135deg, #e87e04 0%, #c96800 100%);
+    color: white;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(232, 126, 4, 0.25);
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(232, 126, 4, 0.4);
+  }
+
+  .cta-button:active {
+    transform: translateY(0);
+  }
+
+  /* Hamburger Menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 900px) {
+    .navbar-container {
+      padding: 0 1.5rem;
+      gap: 1rem;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 65px;
+      left: 0;
+      width: 100%;
+      background-color: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      justify-content: flex-start;
+      padding: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links.active {
+      max-height: 400px;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links li {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 1rem 2rem;
+      border-bottom: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(232, 126, 4, 0.06);
+      border-left: 3px solid #e87e04;
+      padding-left: calc(2rem - 3px);
+    }
+
+    .cta-button {
+      padding: 10px 20px;
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .navbar-container {
+      padding: 0 1rem;
+    }
+
+    .logo-shape-1 {
+      width: 24px;
+      height: 24px;
+    }
+
+    .logo-shape-2 {
+      width: 18px;
+      height: 18px;
+    }
+
+    .logo-shape-3 {
+      width: 14px;
+      height: 14px;
+    }
+
+    .cta-button {
+      padding: 8px 16px;
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      padding: 0.8rem 1.5rem;
+    }
+  }
+
+  /* Focus states for accessibility */
+  .nav-links a:focus,
+  .cta-button:focus {
+    outline: 2px solid #e87e04;
+    outline-offset: 2px;
+  }
